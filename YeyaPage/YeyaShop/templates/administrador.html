@@ -1,0 +1,48 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Diseños | Panel de Control</title>
+    <link rel="stylesheet" href="{% static 'css/style-administrador.css' %}"> 
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Raleway:wght@400;500;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <main class="admin-main">
+        <section class="management-panel">
+            
+            <div class="panel-header">
+                <a href="{% url 'index' %}" class="action-button-simple">← VOLVER</a>
+                <button class="insert-button">Insertar nuevo diseño</button>
+            </div>
+
+            <h2 class="section-title">Diseños Existentes</h2>
+
+            <div class="design-list">
+                
+                <div class="design-card-management">
+                    <div class="design-info-block">
+                        <div class="design-image-placeholder">
+                            <img src="{% static 'img/diseños/chaleco.png' %}" alt="Miniatura del Diseño" class="design-thumb">
+                        </div>
+                        <p class="design-name-label">Nombre diseño de ejemplo</p>
+                    </div>
+                    
+                    <div class="design-actions">
+                        <a href="modificar_diseno.html?id=1" class="action-button modify-button">Modificar diseño</a>
+                        <button class="action-button delete-button">Eliminar diseño</button>
+                    </div>
+                </div>
+                
+                </div>
+            
+        </section>
+    </main>
+</body>
+
+</html>

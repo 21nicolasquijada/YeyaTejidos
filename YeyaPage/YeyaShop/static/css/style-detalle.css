@@ -1,0 +1,614 @@
+:root {
+    /* Paleta de colores */
+    --color-primary: #000; /* Negro para texto/botones */
+    --color-secondary: #fce9a5; /* Amarillo vibrante para resaltar */
+    --color-background-soft: #fcf6e8; /* Fondo crema/beige suave */
+    --color-text-soft: #555;
+    --color-light-gray: #eee;
+    --color-white: white;
+    --color-beige-soft: #caf0f8; /* Nuevo fondo suave para algunas secciones */
+    --color-dark-text: #222; /* Para mejor contraste en texto principal */
+    --color-link: #6a5acd; /* Enlaces */
+}
+
+/* --- ESTILOS DE BARRA DE NAVEGACIÓN --- */
+.main-header {
+    background-color: var(--color-beige-soft); /* Fondo blanco limpio */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    position: sticky; /* Se mantiene visible al hacer scroll */
+    top: 0;
+    z-index: 1000;
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo img {
+    /* Aseguramos que la imagen del logo se muestre como bloque */
+    display: block;
+    /* Tamaño máximo en desktop: ideal para que no domine el header */
+    max-height: 100px;
+    width: auto;
+    /* Ajustamos el tamaño del logo visto en la referencia de diseño (ej: Yeya Tejidos) */
+}
+
+.nav-list {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: var(--color-dark-text);
+    font-weight: 800;
+    font-size: 0.95rem;
+    font-family: 'Montserrat', sans-serif;
+    padding: 5px 0;
+    border-bottom: 2px solid transparent;
+    transition: color 0.3s, border-bottom-color 0.3s;
+}
+
+.nav-link:hover {
+    color: var(--color-primary);
+    border-bottom-color: var(--color-primary) /* Resaltado amarillo */
+}
+
+/* Iconos en la navegación */
+.nav-icon img {
+    width: 20px;
+    height: 20px;
+    display: block;
+}
+
+/* --- ESTILOS PARA EL MENÚ MÓVIL (Menu Toggle) --- */
+.menu-toggle {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex; /* Visible solo en móvil */
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px;
+}
+
+.menu-toggle .bar {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background-color: var(--color-primary);
+    border-radius: 2px;
+    transition: all 0.3s;
+}
+
+
+/* --- MEDIA QUERY: Escritorio/Tablet (Mostrar la navegación) --- */
+@media (min-width: 768px) {
+    .menu-toggle {
+        display: none; /* Ocultar el botón de menú en escritorio */
+    }
+
+    /* Pequeño ajuste en la lista para que el carrito quede al final */
+    .nav-list {
+        align-items: center;
+    }
+}
+
+/* --- ESTILOS JS PARA MENU MÓVIL ACTIVO --- */
+@media (max-width: 767px) {
+    .main-nav {
+        /* Estado colapsado: Ocupa toda la pantalla bajo el header */
+        position: absolute;
+        top: 67px; /* Altura aproximada del header */
+        left: 0;
+        width: 100%;
+        background-color: var(--color-white);
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        padding: 20px 0;
+        /* Ocultar y mostrar con transformación/opacidad */
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        transition: opacity 1s, transform 1s, visibility 1s;
+    }
+
+    .main-nav.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+        display: block;
+    }
+    
+    .nav-list {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+
+    .nav-link {
+        display: block;
+        padding: 10px;
+        font-size: 1.1rem;
+    }
+}
+
+/* Cuando el menú está abierto, se aplica esta clase al botón */
+.menu-toggle.is-open .bar:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.menu-toggle.is-open .bar:nth-child(2) {
+    opacity: 0; /* Oculta la barra del medio */
+}
+
+.menu-toggle.is-open .bar:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Base y tipografía */
+body {
+    background-color: var(--color-background-soft);
+    color: var(--color-dark-text);
+    font-family: 'Montserrat', sans-serif; /* Aseguramos Montserrat */
+    margin: 0;
+    padding: 0;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--color-dark-text);
+}
+
+/* Contenedor principal del detalle */
+.product-detail-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-top: 50px;
+    padding-bottom: 50px;
+}
+
+/* Layout en Desktop (Usamos Flexbox para el grid) */
+.design-main-info-grid {
+    display: flex;
+    gap: 40px; /* Espacio entre imagen y detalles */
+}
+
+/* ====================================
+   1. GALERÍA DE IMÁGENES
+   ==================================== */
+.design-gallery-container {
+    flex: 1; /* Ocupa la mitad */
+    padding: 0 10px; /* Reducimos padding si es necesario */
+}
+
+.main-image-display {
+    /* Estilo limpio: solo un borde suave, fondo crema */
+    border: 1px solid var(--color-light-gray);
+    border-radius: 4px;
+    overflow: hidden;
+    height: 550px; /* Altura destacada */
+    background-color: var(--color-background-soft); 
+}
+
+.large-product-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.thumbnail-gallery {
+    margin-top: 15px;
+}
+
+.gallery-thumb {
+    cursor: pointer;
+    border: 2px solid var(--color-beige-soft);
+    border-radius: 4px;
+    transition: border-color 0.2s;
+    opacity: 0.7; /* Ligeramente más opaco si no está activo */
+}
+
+.gallery-thumb:hover, .gallery-thumb.active {
+    border-color: var(--color-primary); /* Borde Negro al seleccionar/hover */
+    transform: none; /* Quitamos el scale para un look más limpio */
+    opacity: 1;
+}
+
+/* ====================================
+   2. DETALLES DEL DISEÑO
+   ==================================== */
+.design-details-container {
+    flex: 1; /* Ocupa la otra mitad */
+    padding-left: 30px;
+}
+
+.design-collection-name {
+    color: var(--color-text-soft);
+    font-size: 0.85em;
+    text-transform: uppercase;
+    font-weight: 700; /* Más peso para que se lea mejor */
+    letter-spacing: 1px;
+}
+
+.design-name-title {
+    font-size: 3em; /* Título muy grande y destacado */
+    font-weight: 900; /* Extra bold */
+    color: var(--color-dark-text);
+    margin-bottom: 15px;
+}
+
+.new-badge {
+    background-color: var(--color-secondary); /* Amarillo vibrante */
+    color: var(--color-dark-text);
+    padding: 4px 10px; /* Ligeramente más pequeño */
+    border-radius: 2px;
+    font-size: 0.85em;
+    font-weight: 900;
+    text-transform: uppercase;
+    display: inline-block;
+    box-shadow: none; /* Quitamos la sombra */
+    margin-bottom: 20px !important;
+}
+
+.hr-line{
+    border: none;
+    border: 1px solid var(--color-primary);
+}
+
+.price-current {
+    color: var(--color-primary);
+    font-size: 3.5em; /* Precio GIGANTE */
+    font-weight: 900;
+    display: block;
+}
+
+/* Separador */
+hr {
+    border-top: 1px solid var(--color-light-gray);
+    margin: 20px 0;
+}
+
+/* Botón de Compra/Pedido */
+.buy-btn {
+    background-color: var(--color-primary); /* Negro sólido */
+    color: var(--color-white);
+    border: none;
+    padding: 15px 40px; /* Más grande y llamativo */
+    border-radius: 2px; /* Bordes más rectos, estilo minimalista */
+    font-size: 1.1em;
+    font-weight: 700;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: background-color 0.3s, opacity 0.3s;
+    width: 100%; /* Ocupa el ancho completo */
+    max-width: 400px; /* Límite para que no se vea mal en desktop */
+}
+
+.buy-btn:hover {
+    background-color: var(--color-dark-text);
+    opacity: 0.9;
+}
+
+/* Mensaje de no disponible */
+.text-danger.mt-3.fw-bold {
+    color: var(--color-error) !important;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+/* Descripciones */
+.product-summary {
+    border-bottom: 1px solid var(--color-light-gray);
+    padding-bottom: 20px;
+}
+
+.product-summary h3 {
+    color: var(--color-dark-text);
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.product-summary p.lead {
+    font-size: 1.1rem;
+    color: var(--color-text-soft);
+}
+
+.design-full-description {
+    margin-top: 20px;
+}
+
+.design-full-description h3 {
+    color: var(--color-dark-text);
+    font-weight: 700;
+    border-bottom: 1px solid var(--color-light-gray); /* Borde más fino */
+}
+
+/* ====================================
+   3. DISEÑOS RELACIONADOS
+   ==================================== */
+.related-designs-section {
+    margin-top: 80px; /* Más espacio */
+    padding: 50px 20px;
+    background-color: var(--color-beige-soft);
+    border-radius: 0; /* Quitamos el borde redondeado para un look más limpio */
+    border-top: 1px solid var(--color-light-gray);
+}
+
+.related-designs-section h2 {
+    color: var(--color-primary);
+    font-size: 2em;
+    margin-bottom: 40px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.design-card.related-card {
+    /* Mantenemos el estilo limpio y de tarjeta */
+    width: 250px; /* Ligeramente más ancho */
+    padding: 0; /* Quitamos padding de la tarjeta */
+    border-radius: 4px;
+    background-color: var(--color-white);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05); /* Sombra muy sutil */
+}
+
+.design-card.related-card:hover {
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.design-card.related-card .product-image-container {
+    overflow: hidden;
+    border-radius: 4px 4px 0 0;
+}
+
+.design-card.related-card img {
+    height: 250px; /* Imagen más cuadrada */
+    transition: transform 0.5s;
+}
+
+.design-card.related-card:hover img {
+    transform: scale(1.05);
+}
+
+.design-card.related-card h4, 
+.design-card.related-card p {
+    padding: 0 15px;
+    text-align: left;
+}
+
+.design-card.related-card h4.product-name {
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: 700;
+}
+
+.design-card.related-card p.product-price {
+    padding-bottom: 15px;
+    font-weight: 900;
+    color: var(--color-primary);
+}
+
+
+/* ====================================
+   4. MEDIA QUERIES (RESPONSIVE)
+   ==================================== */
+@media (max-width: 768px) {
+    .design-main-info-grid {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .design-gallery-container,
+    .design-details-container {
+        padding: 0 15px;
+    }
+    
+    .design-details-container {
+        padding-top: 30px;
+    }
+
+    .main-image-display {
+        height: 400px;
+    }
+
+    .design-name-title {
+        font-size: 2em;
+    }
+
+    .price-current {
+        font-size: 2.5em;
+    }
+    
+    .buy-btn {
+        max-width: 100%;
+        padding: 12px 20px;
+    }
+    
+    .related-designs-section h2 {
+        font-size: 1.5em;
+    }
+
+    .design-card.related-card {
+        width: 45%; /* Dos tarjetas por fila */
+    }
+
+    .designs-grid {
+        justify-content: space-around;
+        gap: 15px;
+    }
+}
+
+/* --- SECCIÓN DE FOOTER --- */
+footer {
+    background-color: var(--color-beige-soft);
+    /* Fondo suave #fdf0d5 */
+    color: var(--color-dark-text);
+    padding: 60px 20px 20px;
+    border-top: 1px solid var(--color-light-gray);
+    /* Pequeña línea divisoria */
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    /* Apilado en móvil */
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto 50px;
+    text-align: center;
+    /* Centrado en móvil */
+}
+
+.footer-brand,
+.footer-links,
+.footer-info {
+    max-width: 350px;
+    margin: 0 auto;
+}
+
+.footer-logo {
+    font-size: 1.5rem;
+    font-weight: 900;
+    margin-bottom: 15px;
+    color: var(--color-primary);
+}
+
+.footer-brand p {
+    font-size: 0.95rem;
+    color: var(--color-text-soft);
+}
+
+.footer-links h4,
+.footer-info h4 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: var(--color-primary);
+}
+
+/* Estilos de los enlaces de navegación */
+.footer-links ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links ul li {
+    margin-bottom: 8px;
+}
+
+.footer-links a,
+.footer-info a {
+    color: var(--color-dark-text);
+    text-decoration: none;
+    transition: color 0.3s;
+    font-size: 0.95rem;
+}
+
+.footer-links a:hover{
+    color: var(--color-secondary);
+    /* Color de resaltado al pasar el ratón */
+    background-color: var(--color-primary);
+    padding: 2px 5px;
+}
+
+/* Estilos para los iconos de redes sociales */
+.social-links {
+    margin-top: 20px;
+    display: flex;
+    /* Para que los social-link-item se pongan en fila */
+    flex-wrap: wrap;
+    /* Para que salten de línea en pantallas pequeñas */
+    gap: 15px;
+    /* Espacio entre los items de redes sociales */
+    justify-content: center;
+    /* Centrar en móvil */
+}
+
+.social-link-item {
+    display: flex;
+    /* Hacemos cada item un contenedor flex */
+    align-items: center;
+    /* Alinea verticalmente el icono y el texto */
+    text-decoration: none;
+    /* Quitar el subrayado por defecto */
+    color: var(--color-dark-text);
+    /* Color del texto */
+    font-size: 0.95rem;
+    transition: text-decoration 0.3s;
+}
+
+.social-link-item:hover{
+    text-decoration: underline;
+}
+
+.social-link-item img {
+    width: 24px;
+    height: 24px;
+    margin-right: 4px;
+    /* Espacio entre el icono y el texto */
+    display: inline-block;
+    /* Asegura que no rompa la línea */
+}
+
+/* Sección de Copyright */
+.footer-bottom {
+    border-top: 1px solid var(--color-light-gray);
+    padding-top: 20px;
+    text-align: center;
+    font-size: 0.85rem;
+}
+
+.footer-bottom p {
+    margin-bottom: 5px;
+    color: var(--color-text-soft);
+}
+
+.footer-bottom a {
+    color: var(--color-text-soft);
+    text-decoration: none;
+    margin: 0 5px;
+}
+
+/* --- MEDIA QUERY PARA ESCRITORIO --- */
+@media (min-width: 768px) {
+    .footer-content {
+        flex-direction: row;
+        /* Columnas lado a lado en escritorio */
+        justify-content: space-between;
+        text-align: left;
+        /* Alineación izquierda en escritorio */
+        gap: 30px;
+    }
+
+    .footer-brand,
+    .footer-links,
+    .footer-info {
+        max-width: none;
+        margin: 0;
+        flex: 1;
+    }
+
+    .footer-info .social-links {
+        justify-content: flex-start;
+        /* Alinear a la izquierda en escritorio */
+    }
+
+    /* Pequeño ajuste para la columna de enlaces */
+    .footer-links {
+        flex: 0.7;
+    }
+
+    .footer-bottom {
+        display: flex;
+        justify-content: space-between;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+}

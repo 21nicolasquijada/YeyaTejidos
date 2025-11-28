@@ -1,0 +1,816 @@
+/* --- RESET BÁSICO Y TIPOGRAFÍA --- */
+:root {
+    /* Paleta de colores */
+    --color-primary: #000;
+    /* Negro para texto/botones */
+    --color-secondary: #fce9a5;
+    /* Amarillo vibrante para resaltar (Tu imagen 3 inicial) */
+    --color-background-soft: #fcf6e8;
+    /* Fondo crema/beige suave (Tu imagen 3 inicial) */
+    --color-text-soft: #555;
+    --color-light-gray: #eee;
+
+    /* Nuevos colores de tu paleta */
+    --color-white: white;
+    --color-beige-soft: #caf0f8;
+    /* Nuevo fondo suave para algunas secciones */
+    --color-dark-text: #222;
+    /* Para mejor contraste en texto principal */
+    --color-link: #6a5acd;
+    /* Un color para enlaces, si los necesitamos */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    /* Cambiado a Raleway para el texto general, Montserrat para encabezados */
+    font-family: 'Raleway', sans-serif;
+    background-color: var(--color-background-soft);
+    /* Fondo principal de tu Hero */
+    color: var(--color-dark-text);
+    /* Color de texto más oscuro para legibilidad */
+    line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: 'Montserrat', sans-serif;
+    /* Encabezados con Montserrat */
+    color: var(--color-primary);
+    /* Encabezados en negro */
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* --- ESTILOS DE BARRA DE NAVEGACIÓN --- */
+.main-header {
+    background-color: var(--color-beige-soft);
+    /* Fondo blanco limpio */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    /* Se mantiene visible al hacer scroll */
+    top: 0;
+    z-index: 1000;
+    height: 133px;
+}
+
+/* Estilo del logo (Contenedor/Link) */
+.logo {
+    /* El logo era un <a> con texto, ahora contiene la <img>. Mantenemos el display:block */
+    display: block;
+    padding: 0;
+    /* Aseguramos que no haya padding extra si antes lo tenía */
+}
+
+/* ESTILO CLAVE: Controla el tamaño de la imagen dentro del logo */
+.logo img {
+    /* Aseguramos que la imagen del logo se muestre como bloque */
+    display: block;
+    /* Tamaño máximo en desktop: ideal para que no domine el header */
+    max-height: 100px;
+    width: auto;
+    /* Ajustamos el tamaño del logo visto en la referencia de diseño (ej: Yeya Tejidos) */
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    /* **CRUCIAL:** Alinea verticalmente el logo y el nav */
+}
+
+.nav-list {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: var(--color-dark-text);
+    font-weight: 800;
+    font-size: 0.95rem;
+    font-family: 'Montserrat', sans-serif;
+    padding: 5px 0;
+    border-bottom: 2px solid transparent;
+    transition: color 0.3s, border-bottom-color 0.3s;
+}
+
+.nav-link:hover {
+    color: var(--color-primary);
+    border-bottom-color: var(--color-primary)
+        /* Resaltado amarillo */
+}
+
+/* Iconos en la navegación */
+.nav-icon img {
+    width: 20px;
+    height: 20px;
+    display: block;
+}
+
+/* --- ESTILOS PARA EL MENÚ MÓVIL (Menu Toggle) --- */
+.menu-toggle {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    /* Visible solo en móvil */
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px;
+}
+
+.menu-toggle .bar {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background-color: var(--color-primary);
+    border-radius: 2px;
+    transition: all 0.3s;
+}
+
+
+/* --- MEDIA QUERY: Escritorio/Tablet (Mostrar la navegación) --- */
+@media (min-width: 768px) {
+    .menu-toggle {
+        display: none;
+        /* Ocultar el botón de menú en escritorio */
+    }
+
+    /* Pequeño ajuste en la lista para que el carrito quede al final */
+    .nav-list {
+        align-items: center;
+    }
+}
+
+/* --- ESTILOS JS PARA MENU MÓVIL ACTIVO --- */
+@media (max-width: 767px) {
+    .main-nav {
+        /* Estado colapsado: Ocupa toda la pantalla bajo el header */
+        position: absolute;
+        top: 67px;
+        /* Altura aproximada del header */
+        left: 0;
+        width: 100%;
+        background-color: var(--color-white);
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        padding: 20px 0;
+        /* Ocultar y mostrar con transformación/opacidad */
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        transition: opacity 1s, transform 1s, visibility 1s;
+    }
+
+    .main-nav.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+        display: block;
+    }
+
+    .nav-list {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+
+    .nav-link {
+        display: block;
+        padding: 10px;
+        font-size: 1.1rem;
+    }
+}
+
+/* Cuando el menú está abierto, se aplica esta clase al botón */
+.menu-toggle.is-open .bar:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.menu-toggle.is-open .bar:nth-child(2) {
+    opacity: 0;
+    /* Oculta la barra del medio */
+}
+
+.menu-toggle.is-open .bar:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+.hero-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+    /* background-color: var(--color-background-soft); */
+    background-image: url('../img/fondo-home-2.svg');
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    text-align: center;
+    min-height: calc(100vh - 133px);
+}
+
+.hero-content {
+    z-index: 1;
+}
+
+.hero-content img {
+    display: block;
+}
+
+.hero-content h1 {
+    font-size: 3rem;
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 20px;
+    color: var(--color-dark-text);
+    /* Texto principal del hero */
+}
+
+.hero-content .highlight {
+    background-color: var(--color-secondary);
+    padding: 0 10px;
+    box-decoration-break: clone;
+}
+
+.hero-content p {
+    font-weight: 600;
+    color: var(--color-text-soft);
+    margin-bottom: 15px;
+}
+
+.shop-button {
+    display: inline-block;
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    /* Botón en blanco con texto negro */
+    text-decoration: none;
+    padding: 12px 25px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    border: 2px solid var(--color-primary);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.shop-button:hover {
+    background-color: transparent;
+    color: var(--color-primary);
+}
+
+.hero-image {
+    align-self: flex-end;
+    width: 40vw;
+    height: auto;
+    display: none;
+}
+
+@media (max-width: 1485px) {
+    .hero-image {
+        width: 45vw;
+    }
+}
+
+/* --- NUEVA SECCIÓN: BANNER HORIZONTAL --- */
+.banner-horizontal {
+    display: flex;
+    flex-direction: column;
+    /* Apilado en móvil */
+    align-items: center;
+    background-color: var(--color-beige-soft);
+    /* Naranja de la imagen, puedes cambiarlo */
+    color: var(--color-white);
+    padding: 50px 20px;
+    gap: 30px;
+}
+
+.banner-content {
+    text-align: center;
+    max-width: 400px;
+}
+
+.banner-content h2 {
+    font-size: 2.5rem;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    color: var(--color-dark-text);
+    /* Texto del banner en blanco */
+    font-weight: 700;
+}
+
+.banner-button {
+    display: inline-block;
+    background-color: var(--color-primary);
+    color: var(--color-light-gray);
+    text-decoration: none;
+    padding: 12px 30px;
+    border: 2px solid var(--color-dark-text);
+    font-weight: 500;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.banner-button:hover {
+    background-color: var(--color-light-gray);
+    color: var(--color-dark-text);
+    /* Color del banner */
+}
+
+.banner-image-container {
+    flex-shrink: 0;
+    max-width: 90%;
+}
+
+.banner-image {
+    border-radius: 8px;
+    /* Un poco de redondeo para las imágenes */
+}
+
+
+/* --- SECCIÓN DE PRODUCTOS (EXISTENTE) --- */
+.products-grid-section {
+    padding: 60px 20px;
+    background-color: var(--color-white);
+    /* Fondo blanco */
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 40px;
+    font-weight: 700;
+    color: var(--color-dark-text);
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 30px;
+}
+
+.product-card {
+    text-align: left;
+    transition: transform 0.3s;
+    padding: 6px;
+    background-color: var(--color-beige-soft);
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+}
+
+.product-image-container {
+    position: relative;
+    overflow: hidden;
+    margin: 14px 14px 0px 14px;
+    padding: 10px;
+    background-color: var(--color-background-soft);
+    border-radius: 8px 8px 0px 0px;
+}
+
+.design-desc{
+    background-color: var(--color-background-soft);
+    margin: 0px 14px 14px 14px;
+    border-radius: 0px 0px 8px 8px;
+    padding: 14px 0px 14px 0px;
+}
+
+.product-image-container img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+.badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 5px 8px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--color-white);
+    border-radius: 3px;
+}
+
+.new-badge {
+    background-color: var(--color-secondary);
+    /* Amarillo de resaltado */
+    color: var(--color-primary);
+}
+
+.exclusive-badge {
+    background-color: var(--color-primary);
+}
+
+.product-category {
+    font-size: 0.8rem;
+    color: var(--color-text-soft);
+    margin: 5px 20px 0px 20px;
+    font-family: 'Roboto', sans-serif;
+}
+
+.product-name {
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 0px 20px 5px 20px;
+    color: var(--color-dark-text);
+    
+}
+
+.product-prices {
+    margin: 5px 20px 0px 20px;
+    font-size: 1.2rem;
+}
+
+.price-current {
+    font-weight: 500;
+    color: var(--color-primary);
+}
+
+.price-old {
+    text-decoration: line-through;
+    color: #a9a9a9;
+    margin-left: 10px;
+    font-weight: 400;
+}
+
+/* --- NUEVA SECCIÓN: LO QUE DEFENDEMOS --- */
+.about-us-section {
+    padding: 80px 20px;
+    background-color: var(--color-beige-soft);
+    /* Tu color #fdf0d5 */
+    text-align: center;
+}
+
+.section-subtitle {
+    font-size: 2rem;
+    margin-bottom: 50px;
+    color: var(--color-dark-text);
+    /* Texto oscuro para el título */
+    font-weight: 700;
+}
+
+.about-us-container {
+    display: flex;
+    flex-direction: column;
+    /* Apilado en móvil */
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.about-us-text-box {
+    background-color: var(--color-white);
+    /* Texto en caja blanca */
+    padding: 30px;
+    border-radius: 8px;
+    text-align: left;
+    flex: 1;
+}
+
+.about-us-text-box p {
+    margin-bottom: 15px;
+    color: var(--color-dark-text);
+    font-size: 1.1rem;
+}
+
+.about-us-image-container {
+    flex: 1;
+    display: flex;
+    /* Para centrar la imagen si es más pequeña */
+    justify-content: center;
+    align-items: center;
+}
+
+.about-us-image-container img {
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* --- NUEVA SECCIÓN: GALERÍA DE PRENDAS --- */
+.gallery-section {
+    padding: 80px 20px;
+    background-color: var(--color-background-soft);
+    /* Fondo blanco */
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    /* Min 250px para items, máximo según el espacio */
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 300px;
+    /* Altura fija para la imagen */
+    object-fit: cover;
+    /* Asegura que la imagen cubra el área */
+    display: block;
+    transition: transform 0.3s ease-in-out;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.05);
+}
+
+.gallery-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: color-mix(in srgb, var(--color-beige-soft), transparent 40%);
+    /* Fondo oscuro semitransparente */
+    color: var(--color-white);
+    padding: 15px;
+    text-align: center;
+    font-size: 0.9rem;
+    /* Oculto por defecto */
+    transition: transform 0.3s ease-in-out;
+}
+
+.gallery-overlay p {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-dark-text);
+    font-family: 'Montserrat', sans-serif
+}
+
+
+/* --- MEDIA QUERIES PARA RESPONSIVIDAD (Escritorio/Tablet) --- */
+@media (min-width: 768px) {
+    .hero-content {
+        flex: 1;
+        padding-right: 50px;
+    }
+
+    .hero-content h1 {
+        font-size: 4.5rem;
+    }
+
+    /* Banner Horizontal */
+    .banner-horizontal {
+        flex-direction: row;
+        /* Lado a lado en escritorio */
+        padding: 80px 5%;
+        justify-content: space-around;
+        gap: 50px;
+    }
+
+    .banner-content {
+        text-align: left;
+    }
+
+    .banner-content h2 {
+        font-size: 3.5rem;
+    }
+
+    .banner-image-container {
+        max-width: 50%;
+    }
+
+    /* Products Grid */
+    .products-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .products-grid-section {
+        padding: 80px 5%;
+    }
+
+    /* About Us Section */
+    .about-us-container {
+        flex-direction: row;
+        /* Lado a lado en escritorio */
+        text-align: left;
+    }
+
+    .about-us-text-box {
+        padding: 40px;
+    }
+
+    /* Gallery Section */
+    .gallery-grid {
+        grid-template-columns: repeat(4, 1fr);
+        /* 4 columnas en escritorio */
+    }
+}
+
+@media (min-width:1140px) {
+    .hero-section {
+        background-image: url('../img/fondo-home.svg');
+        flex-direction: row;
+        align-items: center;
+        padding: 0 5%;
+        text-align: start;
+        align-items: center;
+    }
+
+    .hero-image {
+        display: block;
+    }
+
+}
+
+@media (max-width:1140px) {
+    .hero-content img {
+        display: block;
+        width: 100%;
+    }
+}
+
+/* --- SECCIÓN DE FOOTER --- */
+footer {
+    background-color: var(--color-beige-soft);
+    /* Fondo suave #fdf0d5 */
+    color: var(--color-dark-text);
+    padding: 60px 20px 20px;
+    border-top: 1px solid var(--color-light-gray);
+    /* Pequeña línea divisoria */
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    /* Apilado en móvil */
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto 50px;
+    text-align: center;
+    /* Centrado en móvil */
+}
+
+.footer-brand,
+.footer-links,
+.footer-info {
+    max-width: 350px;
+    margin: 0 auto;
+}
+
+.footer-logo {
+    font-size: 1.5rem;
+    font-weight: 900;
+    margin-bottom: 15px;
+    color: var(--color-primary);
+}
+
+.footer-brand p {
+    font-size: 0.95rem;
+    color: var(--color-text-soft);
+}
+
+.footer-links h4,
+.footer-info h4 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: var(--color-primary);
+}
+
+/* Estilos de los enlaces de navegación */
+.footer-links ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links ul li {
+    margin-bottom: 8px;
+}
+
+.footer-links a,
+.footer-info a {
+    color: var(--color-dark-text);
+    text-decoration: none;
+    transition: color 0.3s;
+    font-size: 0.95rem;
+}
+
+.footer-links a:hover {
+    color: var(--color-secondary);
+    /* Color de resaltado al pasar el ratón */
+    background-color: var(--color-primary);
+    padding: 2px 5px;
+}
+
+/* Estilos para los iconos de redes sociales */
+.social-links {
+    margin-top: 20px;
+    display: flex;
+    /* Para que los social-link-item se pongan en fila */
+    flex-wrap: wrap;
+    /* Para que salten de línea en pantallas pequeñas */
+    gap: 15px;
+    /* Espacio entre los items de redes sociales */
+    justify-content: center;
+    /* Centrar en móvil */
+}
+
+.social-link-item {
+    display: flex;
+    /* Hacemos cada item un contenedor flex */
+    align-items: center;
+    /* Alinea verticalmente el icono y el texto */
+    text-decoration: none;
+    /* Quitar el subrayado por defecto */
+    color: var(--color-dark-text);
+    /* Color del texto */
+    font-size: 0.95rem;
+    transition: text-decoration 0.3s;
+}
+
+.social-link-item:hover {
+    text-decoration: underline;
+}
+
+.social-link-item img {
+    width: 24px;
+    height: 24px;
+    margin-right: 4px;
+    /* Espacio entre el icono y el texto */
+    display: inline-block;
+    /* Asegura que no rompa la línea */
+}
+
+/* Sección de Copyright */
+.footer-bottom {
+    border-top: 1px solid var(--color-light-gray);
+    padding-top: 20px;
+    text-align: center;
+    font-size: 0.85rem;
+}
+
+.footer-bottom p {
+    margin-bottom: 5px;
+    color: var(--color-text-soft);
+}
+
+.footer-bottom a {
+    color: var(--color-text-soft);
+    text-decoration: none;
+    margin: 0 5px;
+}
+
+/* --- MEDIA QUERY PARA ESCRITORIO --- */
+@media (min-width: 768px) {
+    .footer-content {
+        flex-direction: row;
+        /* Columnas lado a lado en escritorio */
+        justify-content: space-between;
+        text-align: left;
+        /* Alineación izquierda en escritorio */
+        gap: 30px;
+    }
+
+    .footer-brand,
+    .footer-links,
+    .footer-info {
+        max-width: none;
+        margin: 0;
+        flex: 1;
+    }
+
+    .footer-info .social-links {
+        justify-content: flex-start;
+        /* Alinear a la izquierda en escritorio */
+    }
+
+    /* Pequeño ajuste para la columna de enlaces */
+    .footer-links {
+        flex: 0.7;
+    }
+
+    .footer-bottom {
+        display: flex;
+        justify-content: space-between;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+}

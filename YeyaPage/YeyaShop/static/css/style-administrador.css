@@ -1,0 +1,206 @@
+/* --- PALETA DE COLORES Y FUENTES --- */
+:root {
+    /* Paleta de colores proporcionada por el usuario */
+    --color-primary: #000;             /* Negro para texto/botones */
+    --color-secondary: #fce9a5;        /* Amarillo vibrante para resaltar */
+    --color-background-soft: #fcf6e8;  /* Fondo crema/beige suave */
+    --color-text-soft: #555;           /* Gris suave para descripciones */
+    --color-light-gray: #eee;          /* Gris muy claro para bordes */
+    --color-white: white;
+    --color-beige-soft: #fdf0d5;       /* Nuevo fondo suave para algunas secciones */
+    --color-dark-text: #222;           /* Para mejor contraste en texto principal */
+    --color-link: #6a5acd;             /* Color para enlaces */
+    
+    /* Colores de Alerta y Éxito para botones de gestión */
+    --color-alert: #e63946;             /* Rojo para 'Eliminar' (Alto contraste) */
+    --color-modify: #fce9a5;            /* Amarillo para 'Modificar' */
+}
+
+/* Estilos Generales y Tipografía Minimalista */
+body {
+    /* Usando 'Raleway' para cuerpo de texto (limpio y legible) */
+    font-family: 'Raleway', sans-serif;
+    background-color: var(--color-beige-soft);
+    color: var(--color-dark-text);
+    line-height: 1.6;
+    padding: 0;
+    margin: 0;
+}
+
+h1, h2, legend, .design-name-label {
+    /* Usando 'Montserrat' para títulos y énfasis (negrita y moderno) */
+    font-family: 'Montserrat', sans-serif;
+    color: var(--color-primary);
+}
+
+/* --- ESTRUCTURA DEL PANEL --- */
+.admin-main {
+    padding: 30px 20px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.management-panel {
+    background-color: var(--color-white); /* Fondo blanco para alto contraste */
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.section-title {
+    font-size: 1.6rem;
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--color-light-gray);
+    padding-bottom: 10px;
+}
+
+/* --- PANEL HEADER (Botones Superiores) --- */
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 15px;
+    flex-wrap: wrap; 
+}
+
+/* Estilo para botón VOLVER (minimalista y solo borde) */
+.action-button-simple {
+    text-decoration: none;
+    color: var(--color-white);
+    padding: 8px 15px;
+    font-size: 0.95rem;
+    font-weight: 800;
+    border-radius: 4px;
+    transition: all 0.2s;
+    background-color: var(--color-primary);
+}
+.action-button-simple:hover {
+    background-color: var(--color-text-soft);
+}
+
+/* Estilo para botón INSERTAR (Alto contraste, Negro/Blanco) */
+.insert-button {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    padding: 10px 20px;
+    font-size: 1.0rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.insert-button:hover {
+    background-color: var(--color-text-soft);
+}
+
+/* --- LISTADO Y TARJETAS DE GESTIÓN --- */
+.design-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; 
+}
+
+.design-card-management {
+    border: 2px solid var(--color-dark-text);
+    background-color: var(--color-beige-soft);
+    border-radius: 6px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column; 
+    gap: 15px; 
+    transition: box-shadow 0.3s;
+}
+
+.design-card-management:hover {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.design-info-block {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.design-image-placeholder {
+    width: 60px;
+    height: 60px;
+    background-color: var(--color-beige-soft); /* Usando un color de tu paleta */
+    border: 1px dashed var(--color-text-soft); /* Borde punteado para el placeholder */
+    flex-shrink: 0; 
+}
+
+.design-thumb{
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.design-name-label {
+    font-size: 1.2rem; /* Letra más grande para el nombre */
+    font-weight: 700;
+    margin: 0;
+}
+
+/* --- BOTONES DE ACCIÓN (Modificar / Eliminar) --- */
+.design-actions {
+    display: flex;
+    gap: 10px;
+    width: 100%; /* Ocupa el ancho completo en móvil */
+}
+
+.action-button {
+    /* Estilo base para todos los botones de acción en la tarjeta */
+    text-decoration: none;
+    padding: 10px 15px;
+    font-size: 0.95rem; 
+    font-weight: 700;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+    flex-grow: 1; /* Para que ocupen el espacio equitativamente en móvil */
+    text-align: center;
+}
+
+/* Botón MODIFICAR (Usando color secundario de tu paleta) */
+.modify-button {
+    background-color: var(--color-primary); 
+    color: var(--color-background-soft);
+}
+
+.modify-button:hover {
+    background-color: var(--color-text-soft);
+}
+
+/* Botón ELIMINAR (Usando color de alerta) */
+.delete-button {
+    background-color: var(--color-alert); 
+    color: var(--color-white);
+}
+
+.delete-button:hover {
+    background-color: #c72936; /* Un rojo un poco más oscuro al pasar el mouse */
+}
+
+
+/* --- RESPONSIVIDAD (Escritorio/Tablet) --- */
+@media (min-width: 600px) {
+    .design-card-management {
+        flex-direction: row; /* Vuelve a lado a lado */
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+    }
+    
+    .design-actions {
+        width: auto; /* Ocupa solo el espacio necesario */
+        flex-grow: 0;
+    }
+    
+    .action-button {
+        flex-grow: 0; /* Vuelven a su tamaño original */
+    }
+}
