@@ -5,7 +5,7 @@
     /* Negro para texto/botones */
     --color-secondary: #fce9a5;
     /* Amarillo vibrante para resaltar (Tu imagen 3 inicial) */
-    --color-background-soft: #fcf6e8;
+    --color-background-soft: #ffffff;
     /* Fondo crema/beige suave (Tu imagen 3 inicial) */
     --color-text-soft: #555;
     --color-light-gray: #eee;
@@ -379,15 +379,15 @@ img {
 .product-image-container {
     position: relative;
     overflow: hidden;
-    margin: 14px 14px 0px 14px;
+    margin: 0px 0px 0px 0px;
     padding: 10px;
     background-color: var(--color-background-soft);
     border-radius: 8px 8px 0px 0px;
 }
 
 .design-desc{
-    background-color: var(--color-background-soft);
-    margin: 0px 14px 14px 14px;
+    background-color: var(--color-beige-soft);
+    margin: 0;
     border-radius: 0px 0px 8px 8px;
     padding: 14px 0px 14px 0px;
 }

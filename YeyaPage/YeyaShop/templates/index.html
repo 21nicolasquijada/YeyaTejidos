@@ -32,7 +32,6 @@
         <ul class="nav-list">
           <li><a href="{% url 'index' %}" class="nav-link">Inicio</a></li>
           <li><a href="{% url 'diseños' %}" class="nav-link">Diseños</a></li>
-          <li><a href="index.html#productos" class="nav-link">Tienda</a></li>
           <li><a href="index.html#about-us" class="nav-link">Nosotros</a></li>
         </ul>
       </nav>
@@ -56,45 +55,45 @@
     <section class="gallery-section">
       <h2 class="section-title">Nuestras Colecciones</h2>
       <div class="gallery-grid">
-        <a href="">
+        <a href="{% url 'diseños'%}#bufandas">
           <div class="gallery-item">
-            <img src="{% static 'img/bufandas-coleccion.jpg' %}" alt="Prenda de tejido 1">
+            <img src="{% static 'img/bufandas-coleccion.jpg' %}" alt="seccion-bufandas">
             <div class="gallery-overlay">
               <p>Bufandas</p>
             </div>
           </div>
         </a>
 
-        <a href="">
+        <a href="{% url 'diseños' %}#chalecos">
           <div class="gallery-item">
-            <img src="{% static 'img/chaleco-coleccion.jpg' %}" alt="Prenda de tejido 2">
+            <img src="{% static 'img/chaleco-coleccion.jpg' %}" alt="seccion-chalecos">
             <div class="gallery-overlay">
               <p>Chalecos</p>
             </div>
           </div>
         </a>
 
-        <a href="">
+        <a href="{% url 'diseños' %}#gorros">
           <div class="gallery-item">
-            <img src="{% static 'img/gorros-coleccion.jpg' %}" alt="Prenda de tejido 3">
+            <img src="{% static 'img/gorros-coleccion.jpg' %}" alt="seccion-gorros">
             <div class="gallery-overlay">
               <p>Gorros</p>
             </div>
           </div>
         </a>
 
-        <a href="">
+        <a href="{% url 'diseños' %}#accesorios">
           <div class="gallery-item">
-            <img src="{% static 'img/accesorios-coleccion.jpg' %}" alt="Prenda de tejido 4">
+            <img src="{% static 'img/accesorios-coleccion.jpg' %}" alt="seccion-accesorios">
             <div class="gallery-overlay">
               <p>Accesorios y Complementos</p>
             </div>
           </div>
         </a>
 
-        <a href="">
+        <a href="{% url 'diseños' %}#bebés">
           <div class="gallery-item">
-            <img src="{% static 'img/tejidos-bebes-coleccion.jpg' %}" alt="Prenda de tejido 5">
+            <img src="{% static 'img/tejidos-bebes-coleccion.jpg' %}" alt="seccion-bebés">
             <div class="gallery-overlay">
               <p>Tejidos para Bebés</p>
             </div>
@@ -141,7 +140,7 @@
             <p class="product-category">{{ diseno.coleccion.nombre }}</p>
 
             <div class="product-prices">
-              <span class="price-current">desde ${{ diseno.precio|floatformat:0 }} CLP</span>
+              <span class="price-current">desde <b>${{ diseno.precio|floatformat:0 }}</b> CLP</span>
             </div>
           </div>
 

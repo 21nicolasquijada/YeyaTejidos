@@ -32,7 +32,6 @@
                 <ul class="nav-list">
                     <li><a href="{% url 'index' %}" class="nav-link">Inicio</a></li>
                     <li><a href="{% url 'diseños' %}" class="nav-link">Diseños</a></li>
-                    <li><a href="index.html#productos" class="nav-link">Tienda</a></li>
                     <li><a href="index.html#about-us" class="nav-link">Nosotros</a></li>
                 </ul>
             </nav>
@@ -75,23 +74,6 @@
                         </div>
                     </div>
                 </a>
-
-                <!-- <a href="{% url 'detalle_diseno' diseno.id %}" class="design-card">
-
-                    {% with img_p=diseno.imagen_principal %}
-                    {% if img_p %}
-                    <img src="{{ img_p.imagen.url }}" alt="{{ diseno.nombre }}" class="design-img">
-                    {% else %}
-                    <img src="{% static 'img/placeholder-tejido.png' %}" alt="Imagen no disponible" class="design-img">
-                    {% endif %}
-                    {% endwith %}
-
-                    <h3 class="design-name">{{ diseno.nombre }}</h3>
-
-                    <p class="design-price">${{ diseno.precio|floatformat:0 }}</p>
-
-                </a> -->
-
                 {% endfor %}
 
             </div>
